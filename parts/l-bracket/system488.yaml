@@ -1,0 +1,21 @@
+system488: 1
+kind: part
+title: 5 × 5 L bracket
+summary: Two 5 × 5 grids of pin holes at a right angle, with flat inside faces.
+status: proven
+kits: []
+group: frames
+facts:
+- {label: Legs, value: '2, each a 5 × 5 grid of pin holes'}
+- {label: Prints, value: '1, on the outer face of one leg'}
+- {label: Mounts with, value: Friction pins}
+hardware:
+- {item: 'Friction pins, 2 units long'}
+source: src/l_bracket.scad
+view: [-1.0, -1.45, 0.85]
+pieces:
+- {id: bracket, label: L bracket, note: 'From outside, each leg looks like a 5 × 5 plate of holes', stl: assembly/bracket.stl, colour: '#e8c547', model: {scad: src/l_bracket.scad, set: {part: bracket}}}
+- {id: pins, label: Friction pins, note: A few 2-unit pins, hardware: true, stl: assembly/pins.stl, colour: '#3b3e41', model: {scad: src/l_bracket.scad, set: {part: pins}}}
+prints:
+- {title: L bracket, set: Bracket, stl: [stl/l_bracket.stl], note: Print 1, model: {scad: src/l_bracket.scad, set: {part: print, $fn: 64}}}
+- {title: Two L brackets, set: Bracket, stl: [stl/l_bracket_x2.stl], note: Two side by side on one bed, model: {scad: src/l_bracket.scad, set: {part: print_x2, $fn: 64}}}

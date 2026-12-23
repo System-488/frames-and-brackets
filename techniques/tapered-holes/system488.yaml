@@ -1,0 +1,8 @@
+system488: 1
+kind: technique
+title: Pin holes that print without support
+summary: A pin hole has a step inside it. Printed flat on the bed, that step is a ledge over empty air, and it sags.
+parts:
+- parts/l-bracket
+- github:System-488/cutebot-pro/parts/cute-cage
+picture: hole-section.svg

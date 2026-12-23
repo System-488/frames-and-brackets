@@ -1,0 +1,6 @@
+system488: 1
+kind: technique
+title: When to go up a size
+summary: A battery frame 5 units wide would have been neater, but the walls beside the battery came out too thin for pin holes.
+parts:
+- parts/usb-battery-frame

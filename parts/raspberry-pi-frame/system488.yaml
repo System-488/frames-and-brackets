@@ -1,0 +1,28 @@
+system488: 1
+kind: part
+title: Raspberry Pi frame
+summary: An open frame around a Raspberry Pi 4, with pin holes on every face and windows for the ports.
+status: draft
+kits: []
+group: frames
+facts:
+- {label: Fits, value: Raspberry Pi 4}
+- {label: Size, value: '11 × 11 units, 5 high'}
+- {label: Prints, value: '5: a base, two side windows, two top bars'}
+- {label: Mounts with, value: Friction pins}
+hardware:
+- {item: '8 friction pins, 2 units long'}
+source: src/pi_frame.scad
+view: [-1.0, -1.45, 0.95]
+pieces:
+- {id: base, label: Base, note: 'Two end bars, two deck bars and the four posts the Pi sits on', stl: assembly/base.stl, colour: '#3cb371', model: {scad: src/pi_frame.scad, set: {part: base}}}
+- {id: window_a, label: Side window, note: Two rails and two posts, stl: assembly/window_a.stl, colour: '#f29a00', model: {scad: src/pi_frame.scad, set: {part: window_a}}}
+- {id: window_b, label: Other side window, note: The same print turned round, stl: assembly/window_b.stl, colour: '#4a7fd0', model: {scad: src/pi_frame.scad, set: {part: window_b}}}
+- {id: top_bars, label: Top bars, note: Two of the same print, stl: assembly/top_bars.stl, colour: '#e8c547', model: {scad: src/pi_frame.scad, set: {part: top_bars}}}
+- {id: pins, label: Friction pins, note: '8, 2 units long', hardware: true, stl: assembly/pins.stl, colour: '#3b3e41', model: {scad: src/pi_frame.scad, set: {part: pins}}}
+- {id: pi, label: Raspberry Pi 4, note: 'A rough stand-in, from the published drawing', hardware: true, stl: assembly/pi.stl, colour: '#2f7d46', model: {scad: src/pi_frame.scad, set: {part: pi}}}
+prints:
+- {title: Base, set: Frame, stl: [stl/base.stl], note: Print 1, model: {scad: src/pi_frame.scad, set: {part: print_base, $fn: 64}}}
+- {title: Side window, set: Frame, stl: [stl/window.stl], note: Print 2, model: {scad: src/pi_frame.scad, set: {part: print_window, $fn: 64}}}
+- {title: Top bar, set: Frame, stl: [stl/top_bar.stl], note: Print 2, model: {scad: src/pi_frame.scad, set: {part: print_top_bar, $fn: 64}}}
+- {title: All five pieces, set: One bed, stl: [stl/plate.stl], note: 'The base, both windows and both top bars on one bed, 114 × 164 mm', model: {scad: src/pi_frame.scad, set: {part: print, $fn: 64}}}

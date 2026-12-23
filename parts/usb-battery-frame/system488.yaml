@@ -1,0 +1,23 @@
+system488: 1
+kind: part
+title: USB battery frame
+summary: A sleeve a small USB battery slides into. One shape, printed twice and pinned together.
+status: draft
+kits: []
+group: frames
+facts:
+- {label: Fits, value: 'A USB battery 103 × 27.25 × 25.25 mm, with rounded edges'}
+- {label: Size, value: '6 × 6 units across, 11 long'}
+- {label: Prints, value: 2 of the same half}
+- {label: Mounts with, value: Friction pins}
+hardware:
+- {item: '4 friction pins, 2 units long, to join the halves'}
+source: src/battery_frame.scad
+view: [-1.0, -1.5, 0.9]
+pieces:
+- {id: half_a, label: Half, note: 'A U shape, open toward the other half', stl: assembly/half_a.stl, colour: '#e8c547', model: {scad: src/battery_frame.scad, set: {part: half_a}}}
+- {id: half_b, label: Other half, note: The same print turned round, stl: assembly/half_b.stl, colour: '#f29a00', model: {scad: src/battery_frame.scad, set: {part: half_b}}}
+- {id: pins, label: Friction pins, note: '4, 2 units long, across the split', hardware: true, stl: assembly/pins.stl, colour: '#3b3e41', model: {scad: src/battery_frame.scad, set: {part: pins}}}
+prints:
+- {title: Half, set: Frame, stl: [stl/battery_frame_half.stl], note: Print 2, model: {scad: src/battery_frame.scad, set: {part: print, $fn: 64}}}
+- {title: Both halves together, set: Frame, stl: [stl/battery_frame_x2.stl], note: Print 1 instead of the single half, model: {scad: src/battery_frame.scad, set: {part: print_x2, $fn: 64}}}

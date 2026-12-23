@@ -1,0 +1,27 @@
+system488: 1
+kind: part
+title: TT motor case
+summary: Cases that put pin holes around a TT gearmotor with an encoder. Three or five units high.
+status: draft
+kits: []
+group: frames
+facts:
+- {label: Fits, value: The red TT gearmotor with its encoder cover}
+- {label: Size, value: '11 units long, 3 or 5 high'}
+- {label: Prints, value: '2: the case and its cap'}
+- {label: Mounts with, value: Friction pins}
+hardware:
+- {item: 'For the 3-unit case with screws: 4 M3 self-tapping screws'}
+source: src/tt_motor_case.scad
+view: [-1.0, 1.5, 0.9]
+pieces:
+- {id: body5, label: 'Case, 5 units', note: 'Back row of pin holes, and rails above and below the motor with holes through their faces', stl: assembly/body5.stl, colour: '#e8c547', model: {scad: src/tt_motor_case.scad, set: {part: body, cells: 5}}}
+- {id: cap5, label: 'Cap, 5 units', note: Closes the shaft side; four hooks click into windows in the rails, stl: assembly/cap5.stl, colour: '#f29a00', model: {scad: src/tt_motor_case.scad, set: {part: cap, cells: 5}}}
+- {id: motor, label: TT gearmotor, hardware: true, stl: assembly/motor.stl, colour: '#3b3e41', model: {scad: src/tt_motor_case.scad, set: {part: motor, cells: 5}}}
+prints:
+- {title: Case, set: 5 units high, stl: [stl/tt_case_5_body.stl], note: Print 1, model: {scad: src/tt_motor_case.scad, set: {part: print_body, cells: 5, $fn: 64}}}
+- {title: Cap, set: 5 units high, stl: [stl/tt_case_5_cap.stl], note: Print 1, model: {scad: src/tt_motor_case.scad, set: {part: print_cap, cells: 5, $fn: 64}}}
+- {title: Case, set: '3 units high, pegged cap', stl: [stl/tt_case_3_body.stl], note: Print 1, model: {scad: src/tt_motor_case.scad, set: {part: print_body, cells: 3, retain: pegs, $fn: 64}}}
+- {title: Cap with pegs, set: '3 units high, pegged cap', stl: [stl/tt_case_3_cap.stl], note: Print 1, model: {scad: src/tt_motor_case.scad, set: {part: print_cap, cells: 3, retain: pegs, $fn: 64}}}
+- {title: Case, set: '3 units high, screwed cap', stl: [stl/tt_case_3_body_screws.stl], note: Print 1; for M3 self-tapping screws, model: {scad: src/tt_motor_case.scad, set: {part: print_body, cells: 3, retain: screws, $fn: 64}}}
+- {title: Cap for screws, set: '3 units high, screwed cap', stl: [stl/tt_case_3_cap_screws.stl], note: Print 1, model: {scad: src/tt_motor_case.scad, set: {part: print_cap, cells: 3, retain: screws, $fn: 64}}}

@@ -1,0 +1,6 @@
+system488: 1
+kind: technique
+title: Holes that share a corner
+summary: Two plates meet at a right angle. The row of holes along the corner belongs to both of them, and the holes would run into each other.
+parts:
+- parts/l-bracket
